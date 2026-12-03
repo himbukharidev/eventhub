@@ -38,4 +38,42 @@ public class SecurityConfiguration {
         return http.build();
     }
 
+    // PropertyManager.java - tiny real-estate listing manager (Java 17+)
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class PropertyManager {
+    record Property(int id, String city, String type, double price, int bedrooms) {}
+
+    private final List<Property> listings = new ArrayList<>();
+
+    void add(Property p) {
+        listings.add(p);
+    }
+
+    List<Property> search(String city, double maxPrice) {
+        return listings.stream()
+                .filter(p -> p.city().equalsIgnoreCase(city) && p.price() <= maxPrice)
+                .sorted(Comparator.comparingDouble(Property::price))
+                .collect(Collectors.toList());
+    }
+
+    Map<String, Double> avgPriceByCity() {
+        return listings.stream().collect(
+                Collectors.groupingBy(Property::city, Collectors.averagingDouble(Property::price)));
+    }
+
+    public static void main(String[] args) {
+        PropertyManager pm = new PropertyManager();
+        pm.add(new Property(1, "Sahiwal", "House", 8_500_000, 3));
+        pm.add(new Property(2, "Sahiwal", "Plot", 3_200_000, 0));
+        pm.add(new Property(3, "Lahore", "Apartment", 12_000_000, 2));
+
+        System.out.println("Sahiwal under 9M:");
+        pm.search("Sahiwal", 9_000_000).forEach(System.out::println);
+
+        System.out.println("\nAverage price by city:");
+        pm.avgPriceByCity().forEach((c, avg) -> System.out.printf("%-10s %,.0f%n", c, avg));
+    }
+}
 }
