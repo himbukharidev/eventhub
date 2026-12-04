@@ -32,5 +32,8 @@ public class UserPrinciple implements UserDetails {
 
         return user.getUserName();
     }
+    public UserModel getUser() {
+    return user;
+}
 
 }

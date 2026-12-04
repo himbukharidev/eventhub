@@ -10,19 +10,19 @@ import com.bilal.eventhub.eventhub.Models.UserModel;
 import com.bilal.eventhub.eventhub.Principles.UserPrinciple;
 import com.bilal.eventhub.eventhub.Repositories.UserRepository;
 
-@Service 
-public class MyUserDetailsService implements UserDetailsService{
+@Service
+public class MyUserDetailsService implements UserDetailsService {
 
-@Autowired
-private UserRepository repository;
+  @Autowired
+  private UserRepository repository;
 
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserModel user = repository.findByUserName(username);
-if(user == null){
-  throw new UsernameNotFoundException("User not found: " + username);
-}
-   return new UserPrinciple(user);
+  @Override
+  public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    UserModel user = repository.findByUserName(username);
+    if (user == null) {
+      throw new UsernameNotFoundException("User not found: " + username);
     }
-    
+    return new UserPrinciple(user);
+  }
+
 }

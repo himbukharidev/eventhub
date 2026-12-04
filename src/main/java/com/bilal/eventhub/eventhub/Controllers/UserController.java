@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.bilal.eventhub.eventhub.DTOs.CreateUserRequestDto;
 import com.bilal.eventhub.eventhub.DTOs.CreateUserResponseDto;
+import com.bilal.eventhub.eventhub.DTOs.UserLoginDto;
+import com.bilal.eventhub.eventhub.Models.EventModel;
 import com.bilal.eventhub.eventhub.Models.UserModel;
 import com.bilal.eventhub.eventhub.Services.UserService;
 
@@ -32,10 +34,10 @@ public class UserController {
                 .body(userService.add(user));
     }
 
-    // @GetMapping("")
-    // public UserModel getUser() {
-    // return null;
-    // }
+    @PostMapping("/api/auth/login")
+    public ResponseEntity<String> getAllUsers(@RequestBody UserLoginDto user) {
+return ResponseEntity.ok(userService.login(user));
+    }
 
     // @GetMapping
     // public List<UserModel> getAllUsers() {

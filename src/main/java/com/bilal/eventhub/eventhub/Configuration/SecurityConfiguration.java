@@ -42,6 +42,7 @@ private JwtFilter jwtFilter;
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/swagger-ui.html").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/auth/login").permitAll()
                         .anyRequest().authenticated())
                         .authenticationProvider(authenticationProvider())
                 // .httpBasic(Customizer.withDefaults())
