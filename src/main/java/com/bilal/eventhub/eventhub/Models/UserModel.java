@@ -31,7 +31,7 @@ public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Primary_Key")
-    private long userId;
+    private Long userId;
 
     @NotBlank
     @Size(min = 5, max = 25)
@@ -42,7 +42,7 @@ public class UserModel {
     private String userEmail;
 
     @NotBlank
-    @Size(min = 6, max = 20)
+    // @Size(min = 6, max = 20)
     private String userPassword;
 
     @Enumerated(EnumType.STRING)

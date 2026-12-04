@@ -16,8 +16,9 @@ public class UserService {
     private UserRepository userRepository;
 private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
     public UserModel add(UserModel user) {
-    user.setUserPassword(encoder.encode(user.getUserPassword()));
 
+    user.setUserPassword(encoder.encode(user.getUserPassword()));
+System.out.println("USER ID: " + user.getUserId());
        return userRepository.save(user);
     }
 }
