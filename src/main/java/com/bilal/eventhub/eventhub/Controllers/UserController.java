@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bilal.eventhub.eventhub.DTOs.CreateUserRequestDto;
+import com.bilal.eventhub.eventhub.DTOs.CreateUserResponseDto;
 import com.bilal.eventhub.eventhub.Models.UserModel;
 import com.bilal.eventhub.eventhub.Services.UserService;
 
@@ -24,10 +26,10 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/api/auth/register")
-    public ResponseEntity<UserModel> addUser(@Valid @RequestBody UserModel user){
-   
-       return ResponseEntity.status(HttpStatus.CREATED) 
-                            .body(userService.add(user));
+    public ResponseEntity<CreateUserResponseDto> addUser(@Valid @RequestBody CreateUserRequestDto user) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(userService.add(user));
     }
 
     // @GetMapping("")
