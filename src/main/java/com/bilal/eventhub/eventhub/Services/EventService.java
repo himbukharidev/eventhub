@@ -1,23 +1,34 @@
 package com.bilal.eventhub.eventhub.Services;
 
-import java.lang.classfile.ClassFile.Option;
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.bilal.eventhub.eventhub.DTOs.CreateEventDtoRequest;
 import com.bilal.eventhub.eventhub.DTOs.CreateEventResponseDto;
 import com.bilal.eventhub.eventhub.Models.EventModel;
+import com.bilal.eventhub.eventhub.Models.UserModel;
 import com.bilal.eventhub.eventhub.Repositories.EventRepository;
+import com.bilal.eventhub.eventhub.Repositories.UserRepository;
 
 @Service
 public class EventService {
     @Autowired
     private EventRepository eventRepository;
+    @Autowired
+    private UserRepository userRepository;
+
+    public UserModel getLoggedInUser() {
+        String username = SecurityContextHolder.getContext()
+                .getAuthentication()
+                .getName();
+
+        return userRepository.findByUserName(username);
+    }
 
     public Page<EventModel> getAll() {
         Page<EventModel> events = eventRepository.findAll(PageRequest.of(0, 10));
@@ -27,8 +38,8 @@ public class EventService {
 
     public CreateEventResponseDto add(CreateEventDtoRequest eventDtoRequest) {
         EventModel mainEventModel = new EventModel();
+        mainEventModel.setEventOrganizerId(getLoggedInUser());
         mainEventModel.setEventName(eventDtoRequest.getEventName());
-
         mainEventModel.setEventCapacity(eventDtoRequest.getEventCapacity());
         mainEventModel.setEventCategory(eventDtoRequest.getEventCategory());
         mainEventModel.setEventDescription(eventDtoRequest.getEventDescription());
@@ -66,27 +77,35 @@ public class EventService {
     }
 
     public boolean deleteEvent(Long id) {
-        if (eventRepository.existsById(id)) {
+        EventModel event = eventRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Event not found"));
+
+        if (event.getEventOrganizerId().getUserId()
+                .equals(getLoggedInUser().getUserId())) {
+
             eventRepository.deleteById(id);
             return true;
-        } else {
-            return false;
         }
 
-        // Optional<EventModel> event = eventRepository.findById(id);
-        // if (event.isPresent()) {
-        // eventRepository.delete(event.get());
-        // return true;
-        // }else{
-        // return false;
-        // }
+        throw new RuntimeException("You are not the owner");
     }
+
+    // Optional<EventModel> event = eventRepository.findById(id);
+    // if (event.isPresent()) {
+    // eventRepository.delete(event.get());
+    // return true;
+    // }else{
+    // return false;
+    // }
 
     public CreateEventResponseDto update(CreateEventDtoRequest dto, Long id) {
 
         EventModel event = eventRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Event not found"));
-
+        if (!event.getEventOrganizerId().getUserId()
+                .equals(getLoggedInUser().getUserId())) {
+            throw new RuntimeException("You are not the owner");
+        }
         event.setEventName(dto.getEventName());
         event.setEventDescription(dto.getEventDescription());
         event.setEventVenue(dto.getEventVenue());

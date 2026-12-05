@@ -27,8 +27,9 @@ import com.bilal.eventhub.eventhub.Filters.JwtFilter;
 public class SecurityConfiguration {
     @Autowired
     private UserDetailsService userDetailsService;
-@Autowired
-private JwtFilter jwtFilter;
+    @Autowired
+    private JwtFilter jwtFilter;
+
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
@@ -44,19 +45,21 @@ private JwtFilter jwtFilter;
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/swagger-ui.html").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/events").hasRole("ORGANIZER")
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/events").hasRole("ORGANIZER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/events/{id}").hasRole("ORGANIZER")
+                        .requestMatchers(HttpMethod.PUT, "/api/events/{id}").hasRole("ORGANIZER")
                         .anyRequest().authenticated())
-                        .authenticationProvider(authenticationProvider())
+                .authenticationProvider(authenticationProvider())
                 // .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-                ;
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
-@Bean
-public AuthenticationManager authenticationManager(
-        AuthenticationConfiguration configuration) throws Exception {
-    return configuration.getAuthenticationManager();
-}
+
+    @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
 }
