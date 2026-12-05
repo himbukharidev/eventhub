@@ -1,6 +1,8 @@
 package com.bilal.eventhub.eventhub.Services;
 
+import java.lang.classfile.ClassFile.Option;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -45,6 +47,39 @@ public class EventService {
 
         return responseEvent;
 
+    }
+
+    public Optional<CreateEventResponseDto> getEvent(Long id) {
+        return eventRepository.findById(id).map(event -> {
+            CreateEventResponseDto response = new CreateEventResponseDto();
+            response.setEventName(event.getEventName());
+            response.setEventDescription(event.getEventDescription());
+            response.setEventVenue(event.getEventVenue());
+            response.setEventStartTime(event.getEventStartTime());
+            response.setEventCategory(event.getEventCategory().name());
+            response.setEventCapacity(event.getEventCapacity());
+            response.setEventPrice(event.getEventPrice());
+            return response;
+        });
+
+        // return responseEvent;
+    }
+
+    public boolean deleteEvent(Long id) {
+        if (eventRepository.existsById(id)) {
+            eventRepository.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
+
+        // Optional<EventModel> event = eventRepository.findById(id);
+        // if (event.isPresent()) {
+        // eventRepository.delete(event.get());
+        // return true;
+        // }else{
+        // return false;
+        // }
     }
 
 }
