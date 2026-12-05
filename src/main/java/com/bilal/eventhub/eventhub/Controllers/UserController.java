@@ -39,10 +39,10 @@ public class UserController {
 return ResponseEntity.ok(userService.login(user));
     }
 
-    // @GetMapping
-    // public List<UserModel> getAllUsers() {
-    // return null;
-    // }
+    @GetMapping("/api/auth/getall")
+    public List<UserModel> getAllUsers() {
+    return userService.findAll();
+    }
 
     // @PutMapping
     // public void updateUser() {
