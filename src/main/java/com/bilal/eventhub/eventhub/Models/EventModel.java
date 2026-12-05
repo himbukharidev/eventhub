@@ -28,12 +28,11 @@ public class EventModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long eventId;
 
-    private String eventTitle;
+    private String eventName;
     private String eventDescription;
     private String eventVenue;
     @Enumerated(EnumType.STRING)
     private EventCategory eventCategory;
-
     private LocalDateTime eventStartTime;
 
     private int eventCapacity;

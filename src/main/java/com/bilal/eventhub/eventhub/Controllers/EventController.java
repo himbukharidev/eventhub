@@ -5,10 +5,15 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bilal.eventhub.eventhub.DTOs.CreateEventDtoRequest;
+import com.bilal.eventhub.eventhub.DTOs.CreateEventResponseDto;
 import com.bilal.eventhub.eventhub.Models.EventModel;
 import com.bilal.eventhub.eventhub.Services.EventService;
+
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 
 @RestController
 public class EventController {
@@ -19,5 +24,8 @@ public class EventController {
     public Page<EventModel> getAllEvents() {
         return eventService.getAll();
     }
-
+    @PostMapping("/api/events")
+    public CreateEventResponseDto addEvent(@RequestBody CreateEventDtoRequest eventDtoRequest ) {
+        return eventService.add(eventDtoRequest);
+    }
 }
