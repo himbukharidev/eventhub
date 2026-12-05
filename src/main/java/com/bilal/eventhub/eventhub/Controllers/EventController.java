@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.bilal.eventhub.eventhub.DTOs.CreateEventDtoRequest;
@@ -38,9 +39,15 @@ public class EventController {
         return eventService.add(eventDtoRequest);
     }
 
+    @PutMapping("/api/events/{id}")
+    public CreateEventResponseDto updateEvent(@RequestBody CreateEventDtoRequest eventDtoRequest,
+            @PathVariable Long id) {
+        return eventService.update(eventDtoRequest,id);
+    }
+
     @DeleteMapping("/api/events/{id}")
     public boolean deleteEvent(@PathVariable Long id) {
-      return eventService.deleteEvent(id);
+        return eventService.deleteEvent(id);
     }
 
 }

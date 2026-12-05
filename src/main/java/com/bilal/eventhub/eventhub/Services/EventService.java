@@ -82,4 +82,30 @@ public class EventService {
         // }
     }
 
+    public CreateEventResponseDto update(CreateEventDtoRequest dto, Long id) {
+
+        EventModel event = eventRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Event not found"));
+
+        event.setEventName(dto.getEventName());
+        event.setEventDescription(dto.getEventDescription());
+        event.setEventVenue(dto.getEventVenue());
+        event.setEventStartTime(dto.getEventStartTime());
+        event.setEventCategory(dto.getEventCategory());
+        event.setEventCapacity(dto.getEventCapacity());
+        event.setEventPrice(dto.getEventPrice());
+
+        eventRepository.save(event);
+
+        CreateEventResponseDto response = new CreateEventResponseDto();
+        response.setEventName(event.getEventName());
+        response.setEventDescription(event.getEventDescription());
+        response.setEventVenue(event.getEventVenue());
+        response.setEventStartTime(event.getEventStartTime());
+        response.setEventCategory(event.getEventCategory().name());
+        response.setEventCapacity(event.getEventCapacity());
+        response.setEventPrice(event.getEventPrice());
+
+        return response;
+    }
 }
