@@ -22,7 +22,11 @@ public class BookingService {
     private BookingRepository repository;
     @Autowired
     private EventRepository eventRepository;
-
+private UserModel getLoggedInUser() {
+    Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+    UserPrinciple principle = (UserPrinciple) auth.getPrincipal();
+    return principle.getUser();
+}
     public BookingResponseDto addBooking(Long id, BookingRequestDto dto) {
         BookingModel mainBooking = new BookingModel();
         EventModel event = eventRepository.findById(id).orElse(null);
@@ -47,7 +51,7 @@ public class BookingService {
     }
 
     public List<BookingResponseDto> getMineAll() {
-        List<BookingModel> list = repository.findAll();
+      List<BookingModel> list = repository.findByAttendeeUserId(getLoggedInUser().getUserId());
         return list.stream().map(booking -> {
             BookingResponseDto response = new BookingResponseDto();
 

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.bilal.eventhub.eventhub.DTOs.CreateEventDtoRequest;
@@ -17,7 +18,8 @@ import com.bilal.eventhub.eventhub.DTOs.CreateEventResponseDto;
 import com.bilal.eventhub.eventhub.Models.EventModel;
 import com.bilal.eventhub.eventhub.Services.EventService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
+
 
 @RestController
 public class EventController {
@@ -35,12 +37,12 @@ public class EventController {
     }
 
     @PostMapping("/api/events")
-    public CreateEventResponseDto addEvent(@RequestBody CreateEventDtoRequest eventDtoRequest) {
+    public CreateEventResponseDto addEvent(@Valid @RequestBody CreateEventDtoRequest eventDtoRequest) {
         return eventService.add(eventDtoRequest);
     }
 
     @PutMapping("/api/events/{id}")
-    public CreateEventResponseDto updateEvent(@RequestBody CreateEventDtoRequest eventDtoRequest,
+    public CreateEventResponseDto updateEvent(@Valid @RequestBody CreateEventDtoRequest eventDtoRequest,
             @PathVariable Long id) {
         return eventService.update(eventDtoRequest,id);
     }

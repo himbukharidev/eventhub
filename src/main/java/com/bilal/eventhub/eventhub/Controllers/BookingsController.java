@@ -15,6 +15,7 @@ import com.bilal.eventhub.eventhub.Models.BookingModel;
 import com.bilal.eventhub.eventhub.Services.BookingService;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
 
 @RestController
 public class BookingsController {
@@ -22,15 +23,17 @@ public class BookingsController {
     private BookingService service;
 
     @PostMapping("/api/events/{eventId}/bookings")
-    public BookingResponseDto bookEvent(@PathVariable Long id, @RequestBody BookingRequestDto dto) {
+    public BookingResponseDto bookEvent(@PathVariable Long id, @Valid @RequestBody BookingRequestDto dto) {
         return service.addBooking(id, dto);
     }
-    @GetMapping("/api/bookings/me") 
-    public List<BookingResponseDto> getMy(){
+
+    @GetMapping("/api/bookings/me")
+    public List<BookingResponseDto> getMy() {
         return service.getMineAll();
     }
-    @PatchMapping ("/api/bookings/{id}/cancel")
-    public boolean status(){
+
+    @PatchMapping("/api/bookings/{id}/cancel")
+    public boolean status() {
         return service.statusUpdated();
     }
 }
