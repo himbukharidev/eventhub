@@ -39,3 +39,4 @@ target/
 .project
 .settings/
 .env
+docs/CORS-Implementation-Explained.docx
