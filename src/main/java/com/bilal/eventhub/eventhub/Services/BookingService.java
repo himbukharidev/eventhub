@@ -67,8 +67,7 @@ private UserModel getLoggedInUser() {
     }
 
     public boolean statusUpdated() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'statusUpdated'");
+       return true;
     }
 
 }
