@@ -1,0 +1,288 @@
+/* ================================================================
+   Generated poster art
+================================================================ */
+
+.poster-art {
+  --poster-bg: color-mix(in srgb, var(--paper) 84%, var(--ink));
+  --poster-fg: var(--ink);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--poster-bg);
+  color: var(--poster-fg);
+}
+
+.poster-art--ink {
+  --poster-bg: var(--ink);
+  --poster-fg: var(--paper);
+}
+
+.poster-art--paper {
+  --poster-bg: color-mix(in srgb, var(--paper) 86%, var(--ink));
+  --poster-fg: var(--ink);
+}
+
+.poster-art__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(currentColor 0.6px, transparent 0.7px);
+  background-size: 7px 7px;
+  opacity: 0.09;
+}
+
+.poster-art__meta {
+  position: absolute;
+  top: clamp(0.85rem, 4%, 1.35rem);
+  left: clamp(0.85rem, 4%, 1.35rem);
+  z-index: 3;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  opacity: 0.68;
+  text-transform: uppercase;
+}
+
+.poster-art__category {
+  position: absolute;
+  bottom: clamp(0.95rem, 4.5%, 1.45rem);
+  left: clamp(0.85rem, 4%, 1.35rem);
+  z-index: 3;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.poster-art__rule {
+  position: absolute;
+  bottom: calc(clamp(0.95rem, 4.5%, 1.45rem) + 1.05rem);
+  left: clamp(0.85rem, 4%, 1.35rem);
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.poster-art__letter {
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.24em;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(7.5rem, 16vw, 13rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 0.7;
+  opacity: 0.16;
+  transform: rotate(var(--poster-rotate, 0deg));
+  transition: transform 700ms var(--ease-out);
+}
+
+.poster-art__ring {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.26;
+}
+
+.poster-art__shape {
+  position: absolute;
+  z-index: 1;
+  background: currentColor;
+}
+
+/* Concerts - concentric energy */
+.poster-art--concert .poster-art__ring {
+  top: 14%;
+  right: -22%;
+  width: 76%;
+  aspect-ratio: 1;
+  border-width: 1px;
+  box-shadow:
+    inset 0 0 0 14px rgb(var(--paper-rgb) / 0.04),
+    inset 0 0 0 15px currentColor;
+  opacity: 0.3;
+}
+
+.poster-art--concert .poster-art__shape--one {
+  bottom: 13%;
+  left: 17%;
+  width: 7px;
+  height: 46%;
+  border-radius: var(--radius-pill);
+  opacity: 0.55;
+  transform: rotate(8deg);
+}
+
+.poster-art--concert .poster-art__shape--two {
+  bottom: 13%;
+  left: 25%;
+  width: 7px;
+  height: 27%;
+  border-radius: var(--radius-pill);
+  opacity: 0.24;
+  transform: rotate(-6deg);
+}
+
+/* Conferences - structured grid */
+.poster-art--conference .poster-art__ring {
+  top: 20%;
+  right: 8%;
+  width: 46%;
+  height: 42%;
+  border-radius: var(--radius-sm);
+  opacity: 0.34;
+  transform: rotate(-8deg);
+}
+
+.poster-art--conference .poster-art__shape--one {
+  top: 51%;
+  right: 6%;
+  width: 36%;
+  height: 1px;
+  opacity: 0.5;
+  transform: rotate(-8deg);
+}
+
+.poster-art--conference .poster-art__shape--two {
+  top: 30%;
+  left: 15%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.7;
+  box-shadow:
+    18px 0 0 currentColor,
+    36px 0 0 currentColor;
+}
+
+/* Workshops - tools of the trade */
+.poster-art--workshop .poster-art__ring {
+  top: 22%;
+  right: 13%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-xs);
+  opacity: 0.32;
+  transform: rotate(12deg);
+}
+
+.poster-art--workshop .poster-art__shape--one {
+  top: -10%;
+  right: -8%;
+  width: 58%;
+  height: 130%;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 14px
+  );
+  opacity: 0.14;
+  transform: rotate(18deg);
+}
+
+.poster-art--workshop .poster-art__shape--two {
+  bottom: 16%;
+  right: 24%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+
+/* Sports - motion and impact */
+.poster-art--sports .poster-art__shape--one {
+  top: 33%;
+  left: -30%;
+  width: 160%;
+  height: 21%;
+  opacity: 0.14;
+  transform: rotate(-14deg);
+}
+
+.poster-art--sports .poster-art__ring {
+  bottom: -20%;
+  right: 2%;
+  width: 56%;
+  aspect-ratio: 1;
+  opacity: 0.3;
+}
+
+.poster-art--sports .poster-art__shape--two {
+  top: 22%;
+  right: 13%;
+  width: 58px;
+  height: 58px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.42;
+}
+
+/* Exhibitions - framed works */
+.poster-art--exhibition .poster-art__shape--one {
+  top: 16%;
+  right: 12%;
+  bottom: 16%;
+  left: 12%;
+  width: auto;
+  height: auto;
+  border: 1px solid currentColor;
+  background: transparent;
+  opacity: 0.32;
+  transform: rotate(var(--poster-rotate, 0deg));
+}
+
+.poster-art--exhibition .poster-art__shape--two {
+  top: 26%;
+  right: 20%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.poster-art--exhibition .poster-art__ring {
+  top: 33%;
+  right: 27%;
+  width: 14%;
+  aspect-ratio: 1;
+  border-color: var(--poster-bg);
+  opacity: 0.95;
+}
+
+/* Fallback */
+.poster-art--other .poster-art__ring {
+  top: 18%;
+  right: -10%;
+  width: 55%;
+  aspect-ratio: 1;
+  opacity: 0.25;
+}
+
+.poster-art--other .poster-art__shape--one {
+  bottom: 16%;
+  left: 18%;
+  width: 30%;
+  height: 1px;
+  opacity: 0.4;
+}
+
+/* ================================================================
+   Event artwork
+================================================================ */
+
+.event-artwork {
+  width: 100%;
+  height: 100%;
+}
+
+.event-artwork__poster {
+  width: 100%;
+  height: 100%;
+}

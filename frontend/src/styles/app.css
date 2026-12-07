@@ -1,0 +1,118 @@
+@layer theme, base, legacy, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css" layer(theme);
+@import "./base.css" layer(base);
+@import "./ui.css" layer(legacy);
+@import "./layout.css" layer(legacy);
+@import "./events.css" layer(legacy);
+@import "./home.css" layer(legacy);
+@import "./events-pages.css" layer(legacy);
+@import "./auth.css" layer(legacy);
+@import "./dashboard.css" layer(legacy);
+@import "./event-form.css" layer(legacy);
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-width: 0;
+    border-style: solid;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-ink: var(--surface-ink);
+  --color-surface-paper: var(--surface-paper);
+  --color-line-soft: var(--line-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus-ring);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-subtle: var(--text-tertiary);
+  --color-paper-muted: var(--text-on-ink-muted);
+
+  --font-heading: var(--font-display);
+  --font-body: var(--font-sans);
+
+  --font-weight-body: var(--weight-body);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-strong: var(--weight-strong);
+  --font-weight-black: var(--weight-black);
+
+  --tracking-label: var(--tracking-label-space);
+  --tracking-eyebrow: var(--tracking-eyebrow-space);
+  --tracking-tight: var(--tracking-tight-space);
+
+  --text-caption: var(--step--2);
+  --text-caption--line-height: 1.4;
+  --text-small: var(--step--1);
+  --text-small--line-height: 1.55;
+  --text-body: var(--step-0);
+  --text-body--line-height: 1.65;
+  --text-body-lg: var(--step-1);
+  --text-body-lg--line-height: 1.55;
+  --text-title-sm: var(--step-2);
+  --text-title-sm--line-height: 1.25;
+  --text-title: var(--step-3);
+  --text-title--line-height: 1.15;
+  --text-display-sm: var(--step-4);
+  --text-display-sm--line-height: 1.1;
+  --text-display: var(--step-5);
+  --text-display--line-height: 1.04;
+  --text-display-lg: var(--step-6);
+  --text-display-lg--line-height: 1;
+
+  --radius-control-sm: var(--radius-xs);
+  --radius-control: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --radius-panel: var(--radius-lg);
+  --radius-hero: var(--radius-xl);
+  --radius-chip: var(--radius-pill);
+
+  --shadow-hairline: var(--shadow-xs);
+  --shadow-card: var(--shadow-sm);
+  --shadow-raised: var(--shadow-md);
+  --shadow-overlay: var(--shadow-lg);
+  --shadow-brand: var(--shadow-ink);
+
+  --ease-brand: var(--ease-out);
+  --ease-brand-in-out: var(--ease-in-out);
+  --ease-brand-spring: var(--ease-spring);
+
+  --container-page: var(--container);
+  --container-narrow: 880px;
+  --container-wide: 1440px;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--space-section);
+  --spacing-section-tight: var(--space-section-tight);
+  --spacing-card: var(--space-card);
+  --spacing-stack: var(--space-stack);
+}
+
+:focus-visible:is(
+  a[href],
+  button,
+  summary,
+  [role='button'],
+  [role='menuitem'],
+  [tabindex]:not([tabindex='-1'])
+) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
