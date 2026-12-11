@@ -5,3 +5,4 @@
 - temporary contribution note 5
 - temporary contribution note 6
 - temporary contribution note 7
+- temporary contribution note 8
