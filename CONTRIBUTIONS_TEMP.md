@@ -1,4 +1,3 @@
 - temporary contribution note 1
 - temporary contribution note 2
 - temporary contribution note 3
-- temporary contribution note 4
