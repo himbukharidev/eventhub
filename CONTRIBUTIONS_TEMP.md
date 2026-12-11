@@ -9,3 +9,4 @@
 - temporary contribution note 9
 - temporary contribution note 10
 - temporary contribution note 11
+- temporary contribution note 12
