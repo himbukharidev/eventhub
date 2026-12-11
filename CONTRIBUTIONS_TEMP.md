@@ -1,2 +1,1 @@
 - temporary contribution note 1
-- temporary contribution note 2
