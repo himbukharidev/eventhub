@@ -22,6 +22,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor 
 @AllArgsConstructor 
 public class CreateUserResponseDto {
+    private Long userId;
+
     @NotBlank
     @Size(min = 5, max = 25)
     private String userName;

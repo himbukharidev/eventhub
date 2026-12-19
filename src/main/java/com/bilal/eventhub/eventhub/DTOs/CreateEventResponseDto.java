@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateEventResponseDto {
+    private Long eventId;
     @NotBlank
     @Size(min = 1, max = 40)
     private String eventName;
@@ -39,4 +40,5 @@ public class CreateEventResponseDto {
     @DecimalMin("200.0")
     @DecimalMax("20000.0")
     private Double eventPrice;
+    private OrganizerSummaryDto eventOrganizerId;
 }
